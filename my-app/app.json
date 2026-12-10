@@ -22,6 +22,9 @@
       },
       "package": "com.skillswap.app"
     },
+    "web": {
+      "output": "static"
+    },
     "plugins": [
       "expo-router",
       "expo-font",
@@ -37,7 +40,8 @@
     ],
     "scheme": "skillswap",
     "experiments": {
-      "typedRoutes": true
+      "typedRoutes": true,
+      "baseUrl": "/IP-Project-SkillSwap-Group4"
     },
     "extra": {
       "router": {
