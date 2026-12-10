@@ -12,12 +12,12 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import CategoryChip from '../components/CategoryChip';
-import EmptyState from '../components/EmptyState';
-import SkeletonCard from '../components/SkeletonCard';
-import SkillCard from '../components/SkillCard';
-import SwapSkillPicker from '../components/SwapSkillPicker';
-import Avatar from '../components/Avatar';
+import CategoryChip from '../../src/components/CategoryChip';
+import EmptyState from '../../src/components/EmptyState';
+import SkeletonCard from '../../src/components/SkeletonCard';
+import SkillCard from '../../src/components/SkillCard';
+import SwapSkillPicker from '../../src/components/SwapSkillPicker';
+import Avatar from '../../src/components/Avatar';
 import { Theme } from '../../src/constants/Theme';
 import { useAuthContext } from '../../src/context/AuthContext';
 import { useTheme } from '../../src/context/ThemeContext';

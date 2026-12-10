@@ -13,10 +13,10 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
-import Avatar from '../components/Avatar';
-import EmptyState from '../components/EmptyState';
-import SkillCard from '../components/SkillCard';
-import SocialLinkChip from '../components/SocialLinkChip';
+import Avatar from '../../src/components/Avatar';
+import EmptyState from '../../src/components/EmptyState';
+import SkillCard from '../../src/components/SkillCard';
+import SocialLinkChip from '../../src/components/SocialLinkChip';
 import { Theme } from '../../src/constants/Theme';
 import { useAuthContext } from '../../src/context/AuthContext';
 import { useTheme } from '../../src/context/ThemeContext';

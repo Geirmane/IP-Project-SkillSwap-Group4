@@ -4,9 +4,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { useIdTokenAuthRequest } from 'expo-auth-session/providers/google';
 import * as WebBrowser from 'expo-web-browser';
 import type { User as FirebaseUser } from 'firebase/auth';
-import { useTheme } from '../../src/context/ThemeContext';
-import { signInWithGoogle, signInWithGooglePopup } from '../../src/firebase/auth';
-import { isFirebaseConfigured } from '../../src/firebase/config';
+import { useTheme } from '../context/ThemeContext';
+import { signInWithGoogle, signInWithGooglePopup } from '../firebase/auth';
+import { isFirebaseConfigured } from '../firebase/config';
 
 WebBrowser.maybeCompleteAuthSession();
 
