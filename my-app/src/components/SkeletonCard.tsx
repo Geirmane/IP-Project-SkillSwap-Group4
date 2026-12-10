@@ -1,5 +1,5 @@
 ﻿import React, { useEffect, useRef } from 'react';
-import { View, Animated, StyleSheet } from 'react-native';
+import { View, Animated, StyleSheet, Platform } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { Theme } from '../constants/Theme';
 
@@ -10,8 +10,8 @@ export default function SkeletonCard() {
   useEffect(() => {
     Animated.loop(
       Animated.sequence([
-        Animated.timing(anim, { toValue: 1, duration: 750, useNativeDriver: true }),
-        Animated.timing(anim, { toValue: 0.4, duration: 750, useNativeDriver: true }),
+        Animated.timing(anim, { toValue: 1, duration: 750, useNativeDriver: Platform.OS !== 'web' }),
+        Animated.timing(anim, { toValue: 0.4, duration: 750, useNativeDriver: Platform.OS !== 'web' }),
       ])
     ).start();
   }, []);

@@ -172,13 +172,13 @@ export default function ProfileDrawer({
         toValue: open ? 0 : drawerWidth,
         duration: 280,
         easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
+        useNativeDriver: Platform.OS !== 'web',
       }),
       Animated.timing(overlayOpacity, {
         toValue: open ? 1 : 0,
         duration: open ? 280 : 200,
         easing: Easing.linear,
-        useNativeDriver: true,
+        useNativeDriver: Platform.OS !== 'web',
       }),
     ]).start(({ finished }) => {
       if (finished && !open) setModalVisible(false);

@@ -46,13 +46,13 @@ function CreateFAB({ onPress, colors }: { onPress: () => void; colors: any }) {
           toValue: 1,
           duration: 1800,
           easing: Easing.inOut(Easing.sin),
-          useNativeDriver: true,
+          useNativeDriver: Platform.OS !== 'web',
         }),
         Animated.timing(glowAnim, {
           toValue: 0.4,
           duration: 1800,
           easing: Easing.inOut(Easing.sin),
-          useNativeDriver: true,
+          useNativeDriver: Platform.OS !== 'web',
         }),
       ])
     ).start();
@@ -62,7 +62,7 @@ function CreateFAB({ onPress, colors }: { onPress: () => void; colors: any }) {
     Animated.parallel([
       Animated.spring(scaleAnim, {
         toValue: 0.91,
-        useNativeDriver: true,
+        useNativeDriver: Platform.OS !== 'web',
         speed: 40,
         bounciness: 4,
       }),
@@ -70,7 +70,7 @@ function CreateFAB({ onPress, colors }: { onPress: () => void; colors: any }) {
         toValue: 1,
         duration: 180,
         easing: Easing.out(Easing.quad),
-        useNativeDriver: true,
+        useNativeDriver: Platform.OS !== 'web',
       }),
     ]).start();
   };
@@ -79,7 +79,7 @@ function CreateFAB({ onPress, colors }: { onPress: () => void; colors: any }) {
     Animated.parallel([
       Animated.spring(scaleAnim, {
         toValue: 1,
-        useNativeDriver: true,
+        useNativeDriver: Platform.OS !== 'web',
         speed: 20,
         bounciness: 10,
       }),
@@ -87,7 +87,7 @@ function CreateFAB({ onPress, colors }: { onPress: () => void; colors: any }) {
         toValue: 0,
         duration: 260,
         easing: Easing.out(Easing.back(1.5)),
-        useNativeDriver: true,
+        useNativeDriver: Platform.OS !== 'web',
       }),
     ]).start();
   };

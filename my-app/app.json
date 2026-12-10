@@ -23,7 +23,8 @@
       "package": "com.skillswap.app"
     },
     "web": {
-      "output": "static"
+      "output": "static",
+      "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-router",

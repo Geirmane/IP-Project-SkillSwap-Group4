@@ -6,11 +6,13 @@ import {
   Nunito_600SemiBold,
   Nunito_700Bold,
 } from '@expo-google-fonts/nunito';
-import { ActivityIndicator, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Platform, View } from 'react-native';
 import { AuthProvider } from '../src/context/AuthContext';
 import { ThemeProvider } from '../src/context/ThemeContext';
 
 export default function RootLayout() {
+  const [hasMounted, setHasMounted] = useState(false);
   const [loaded] = useFonts({
     DMSerifDisplay_400Regular,
     Nunito_400Regular,
@@ -18,7 +20,11 @@ export default function RootLayout() {
     Nunito_700Bold,
   });
 
-  if (!loaded) {
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  if (!loaded || (Platform.OS === 'web' && !hasMounted)) {
     return (
       <View
         style={{

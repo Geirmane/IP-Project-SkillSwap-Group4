@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getAllSkills, subscribeToSkills } from '../firebase/firestore';
+import { useAuthContext } from '../context/AuthContext';
 import { Skill } from '../types';
 
 export function useSkills() {
+  const { firebaseUser, loading: authLoading } = useAuthContext();
   const [skills, setSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState(true);
   const isMounted = useRef(true);
@@ -16,6 +18,14 @@ export function useSkills() {
 
   useEffect(() => {
     isMounted.current = true;
+    if (authLoading) return;
+    if (!firebaseUser) {
+      setSkills([]);
+      setLoading(false);
+      return;
+    }
+
+    setLoading(true);
     const unsub = subscribeToSkills((data) => {
       if (!isMounted.current) return;
       setSkills(data);
@@ -26,7 +36,7 @@ export function useSkills() {
       isMounted.current = false;
       unsub();
     };
-  }, []);
+  }, [authLoading, firebaseUser]);
 
   return { skills, loading, refreshSkills };
 }
